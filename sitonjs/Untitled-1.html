@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+</head>
+<body>
+    <form id="myForm" onsubmit="return validateForm()">
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name">
+            <span id="nameErr" style="color: red;"></span>
+        </div>
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email">
+            <span id="emailErr" style="color: red;"></span>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function validateForm() {
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let nameErr = document.getElementById('nameErr');
+            let emailErr = document.getElementById('emailErr');
+            nameErr.textContent = "";
+            emailErr.textContent = "";
+
+            if (name === "") {
+                nameErr.textContent = "Name must be filled out";
+                return false;
+            }
+
+            if (email === "") {
+                emailErr.textContent = "Email must be filled out";
+                return false;
+            } else if (!isValidEmail(email)) {
+                emailErr.textContent = "Invalid email format";
+                return false;
+            }
+
+            return true;
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+    </script>
+</body>
+</html>

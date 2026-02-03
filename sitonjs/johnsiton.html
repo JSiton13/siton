@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Events</title>
+</head>
+<body>
+    <button id="btn1">Show Content 1</button>
+    <button id="btn2">Show Content 2</button>
+
+    <div id="contentArea">
+        <p id="content1" style="display: none;">This is Content 1.</p>
+        <p id="content2" style="display: none;">This is Content 2.</p>
+    </div>
+
+    <script>
+        document.getElementById('btn1').addEventListener('click', function() {
+            document.getElementById('content1').style.display = 'block';
+            document.getElementById('content2').style.display = 'none';
+        });
+
+        document.getElementById('btn2').addEventListener('click', function() {
+            document.getElementById('content2').style.display = 'block';
+            document.getElementById('content1').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
